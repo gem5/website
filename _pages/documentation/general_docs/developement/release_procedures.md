@@ -164,7 +164,9 @@ doxygen
 
 The html will be output to `src/doxygen/html`.
 
-The gem5 Doxygen website is hosted as a static webpage in a Google Cloud Bucket.
+The gem5 Doxygen website is hosted as an Azure Storage static website in the
+`gem5doxygen` storage account, in the `$web` container.
+Azure Front Door serves it at <https://doxygen.gem5.org/>.
 The directory structure is as follows:
 
 ```
@@ -191,26 +193,33 @@ doxygen.gem5.org/
 
 Therefore, the Doxygen for the latest release can be obtained at <http://doxygen.gem5.org/>, for the develop branch at <http://doxygen.gem5.org/develop>, and for past releases at <http://doxygen.gem5.org/release/{version}> (e.g., <http://doxygen.gem5.org/release/v20-1-0-5>).
 
-After a gem5 release the following code is run on the gem5 repository stable branch
+Every major gem5 release requires a Doxygen publication and a website link
+update. These steps are part of completing the release:
 
-```
-cd src
-doxygen
+1. Check out the gem5 `stable` branch for the release and confirm that
+   `PROJECT_NUMBER` in `src/Doxyfile` matches the release version.
+2. Run `doxygen` from `src/` and check the generated
+   `src/doxygen/html/index.html` and its linked assets.
+3. Upload the contents of `src/doxygen/html/` to a new versioned prefix in
+   `gem5doxygen`'s `$web` container, such as `release/v26-0-0-0/`.
+   Existing versioned documentation remains unchanged.
+4. Verify the versioned site's files before replacing `release/current/`
+   with the same generated HTML and assets. Remove obsolete files only
+   from `release/current/`, so it contains the new release's complete tree.
+5. Refresh the Azure Front Door cache for the new versioned prefix and
+   `release/current/`. Check both public URLs, including navigation,
+   search, stylesheets, and JavaScript.
+6. Add the release's Doxygen link to
+   [`_data/documentation.yml`](https://github.com/gem5/website/blob/stable/_data/documentation.yml)
+   and verify that it appears on the published gem5 website.
 
-gsutil -m rm gs://doxygen.gem5.org/release/current/*
-gsutil -m cp -r doxygen/html/* gs://doxygen.gem5.org/release/current/
-gsutil -m cp -r gs://doxygen.gem5.org/release/current gs://doxygen.gem5.org/release/{version id}
-```
+Uploads must set the correct HTTP content types, including `text/html`,
+`text/css`, and `application/javascript`. Azure Front Door uses these
+properties to serve and compress the documentation correctly.
 
-The final step is to add a link to this gem5 Doxygen version on the website, via the [`_data/documentation.yml` file](https://github.com/gem5/website/blob/stable/_data/documentation.yml).
-For example: <https://gem5-review.googlesource.com/c/public/gem5-website/+/43385>.
-
-
-**Important Notes:**
-* The gem5 develop branch Doxygen website is updated daily via an automated build process.
-The footer on the Doxygen website will state when the page was generated.
-* Special permissions are needed to push to the Google Cloud Bucket.
-Please contact Bobby R. Bruce (bbruce@ucdavis.edu) for help pushing to the Google Cloud Bucket.
+The `develop/` documentation is separate from the release trees and is not
+refreshed by these release steps. Publishing requires access to the
+`darchr-gem5` Azure subscription and the `gem5doxygen` storage account.
 
 ## Minor and Hotfix releases
 
