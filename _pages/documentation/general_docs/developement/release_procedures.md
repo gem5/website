@@ -217,6 +217,11 @@ update. These steps are part of completing the release:
 Uploads must set the correct HTTP content types, including `text/html`,
 `text/css`, and `application/javascript`. Azure Front Door uses these
 properties to serve and compress the documentation correctly.
+Versioned release files use `Cache-Control: public, max-age=31536000, immutable`
+(one year). Files under `release/current/` use
+`Cache-Control: public, max-age=300000` (about 3.47 days).
+Both origin and public responses should retain these headers, and repeated
+public GET requests should produce cache hits after warming the cache.
 
 The `develop/` documentation is separate from the release trees and is not
 refreshed by these release steps. Publishing requires access to the
