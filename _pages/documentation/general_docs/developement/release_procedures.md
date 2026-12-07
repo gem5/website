@@ -198,7 +198,8 @@ update. These steps are part of completing the release:
 
 1. Check out the gem5 `stable` branch for the release and confirm that
    `PROJECT_NUMBER` in `src/Doxyfile` matches the release version.
-2. Run `doxygen` from `src/` and check the generated
+2. Build on a case-sensitive filesystem: some generated filenames differ
+   only by capitalization. Run `doxygen` from `src/` and check the generated
    `src/doxygen/html/index.html` and its linked assets.
 3. Upload the contents of `src/doxygen/html/` to a new versioned prefix in
    `gem5doxygen`'s `$web` container, such as `release/v26-0-0-0/`.
