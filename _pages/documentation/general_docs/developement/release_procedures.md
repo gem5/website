@@ -223,6 +223,28 @@ Versioned release files use `Cache-Control: public, max-age=31536000, immutable`
 Both origin and public responses should retain these headers, and repeated
 public GET requests should produce cache hits after warming the cache.
 
+Front Door compresses smaller HTML pages at the edge. For HTML files
+of 8 MiB or larger, keep the original at its normal path. Alongside
+each one, publish a gzip copy named `<original>.gzip.html` with
+`Content-Type: text/html`, `Content-Encoding: gzip`, and the same cache
+policy as the original. For example, `gzip -n -6 -c page.html >
+page.html.gzip.html` creates a reproducible copy. Verify that the
+downloaded copy decompresses byte-for-byte to the published original.
+
+The Doxygen route's `DoxygenCompressedHtml` rule set matches original
+paths explicitly. Add each new path only after its gzip copy has been
+verified. Before replacing a mutable page in `release/current/` or
+`develop/`, remove its old path from the match list and confirm the
+public URL serves the original directly. Restore the match once the new
+original and gzip copy agree, and purge both URLs. Keep shared rules
+for other pages in place. A request advertising `gzip` should then
+receive a temporary same-directory redirect. Verify the final HTML, a
+direct identity response, and a byte-range response on the original URL.
+
+The site's root `robots.txt` permits crawling under `/release/` and
+excludes the generated search assets in each release. Keep it at the
+site root when publishing release trees.
+
 The `develop/` documentation is separate from the release trees and is not
 refreshed by these release steps. Publishing requires access to the
 `darchr-gem5` Azure subscription and the `gem5doxygen` storage account.
