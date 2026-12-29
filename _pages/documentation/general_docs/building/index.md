@@ -205,6 +205,10 @@ However, compilation of gem5 is compute and memory intensive and increasing the
 number of threads also increases memory usage. If using a machine with less
 memory, it is recommended to use fewer threads (e.g. `-j 1` or `-j 2`).
 
+This builds the simulator for the host. To build the `m5` utility and
+`libm5.a` for use inside the simulated system, see
+[Cross-compiling for a guest](/documentation/general_docs/m5ops/#cross-compiling-for-a-guest).
+
 The valid ISAs are:
 
 * ALL - recommended, as it has all ISAs and all Ruby protocols as of gem5 v24.1
