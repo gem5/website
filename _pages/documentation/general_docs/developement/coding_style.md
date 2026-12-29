@@ -7,7 +7,9 @@ permalink: /documentation/general_docs/development/coding_style/
 ---
 # C/C++ Coding Style
 
-We strive to maintain a consistent coding style in the gem5 C/C++ source code to make the source more readable and maintainable. This necessarily involves compromise among the multiple developers who work on this code. We feel that we have been successful in finding such a compromise, as each of the primary M5 developers is annoyed by at least one of the rules below. We ask that you abide by these guidelines as well if you develop code that you would like to contribute back to M5. An Emacs c++-mode style embodying the indentation rules is available in the source tree at util/emacs/m5-c-style.el.
+We strive to maintain a consistent coding style in the gem5 C/C++ source code to make the source more readable and maintainable. This necessarily involves compromise among the multiple developers who work on this code. We feel that we have been successful in finding such a compromise, as each of the primary M5 developers is annoyed by at least one of the rules below. We ask that you abide by these guidelines as well if you develop code that you would like to contribute back to M5.
+
+See [Editor settings](#editor-settings) for Emacs and Vim examples.
 
 ## Indentation and Line Breaks
 
@@ -398,3 +400,48 @@ The file `src/base/logging.hh` also houses 3 functions that alert the user to va
 
 * `hack()` should be called when some functionality isn't implemented nearly as well as it could or should be but for expediency or history sake hasn't been fixed.
 * `inform()` Provides status messages and normal operating messages to the console for the user to see, without any connotations of incorrect behavior.
+
+## Editor settings
+
+These settings help with indentation and line length. Run the
+[pre-commit checks](https://github.com/gem5/gem5/blob/develop/CONTRIBUTING.md#using-pre-commit)
+before submitting a change.
+
+### Emacs
+
+Add this command to your Emacs init file and evaluate it with
+`M-x eval-defun` while the cursor is inside the definition. In a gem5
+C++ buffer using CC Mode, run `M-x gem5-cpp-style`.
+
+```elisp
+(defun gem5-cpp-style ()
+  "Apply gem5 indentation to the current CC Mode buffer."
+  (interactive)
+  (c-set-style "stroustrup")
+  (setq-local indent-tabs-mode nil)
+  (setq-local c-basic-offset 4)
+  (setq-local fill-column 79)
+  (c-set-offset 'innamespace 0)
+  (c-set-offset 'access-label -2)
+  (c-set-offset 'case-label 2)
+  (c-set-offset 'statement-case-intro 2)
+  (c-set-offset 'statement-case-open 2)
+  (c-set-offset 'label 2))
+```
+
+### Vim
+
+Run these commands in a gem5 C++ buffer. They use four spaces per level,
+keep namespace contents flush with the namespace, and indent access and
+case labels by two spaces.
+
+```vim
+:setlocal expandtab shiftwidth=4 tabstop=4 softtabstop=4
+:setlocal cindent cinoptions=N-s,g2,h2,:2,=2,t0
+:setlocal textwidth=79 colorcolumn=80
+:setlocal list listchars=tab:>-,trail:.
+```
+
+The column marker shows the first column beyond the limit. Tabs appear
+as arrows and trailing spaces as dots. Keep literal tabs in Makefile
+recipes.

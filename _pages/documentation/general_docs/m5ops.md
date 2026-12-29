@@ -28,9 +28,55 @@ The list of target ISAs is shown below.
 * arm64 (aarch64-linux-gnu-gcc)
 * riscv (riscv64-unknown-linux-gnu-gcc)
 
-Note if you are using a x86 system for other ISAs you need to have the cross-compiler installed. The name of the cross-compiler is shown inside the parentheses in the list above.
+### Cross-compiling for a guest
 
-See [util/m5/README.md](https://github.com/gem5/gem5/blob/stable/util/m5/README.md) for more details.
+The `m5` utility runs inside the simulated system. Choose a compiler that
+targets the guest ABI. For example, to build for an AArch64 Linux guest,
+install the AArch64 Linux GCC and G++ cross-compilers and SCons on the
+host. From the root of the gem5 checkout, run the following commands.
+
+```bash
+cd util/m5
+aarch64-linux-gnu-gcc -dumpmachine
+scons arm64.CROSS_COMPILE=aarch64-linux-gnu- build/arm64/out/m5
+```
+
+The compiler should report `aarch64-linux-gnu`. SCons uses `arm64` as
+the ABI name and `aarch64-linux-gnu-` as the tool prefix, including the
+trailing dash. The executable and library are in `build/arm64/out/`.
+See the [m5 build options][m5-build] for other ABIs and default prefixes.
+
+#### Historical crosstool-NG presets
+
+If you need to build a toolchain, the [six presets from gem5 v26.0][presets]
+provide starting points for AArch64, 32-bit Arm, little-endian MIPS,
+PowerPC, RISC-V and SPARC. Only the ABIs listed above have `m5` targets.
+
+With [crosstool-NG][ct-ng] installed, use a fresh directory for each
+target. This example loads the AArch64 preset from the release tag.
+
+```bash
+workdir=$(mktemp -d "$HOME/ct-ng-aarch64.XXXXXX")
+cd "$workdir"
+curl -fL -o defconfig \
+    https://raw.githubusercontent.com/gem5/gem5/v26.0.0.0/util/crosstool-ng/aarch64-linux-gnu.defconfig
+ct-ng defconfig
+ct-ng show-tuple
+```
+
+Check the target before building. With crosstool-NG 1.27.0 the example
+reports `aarch64-linux-gnu`. The 32-bit `arm-linux-gnueabihf.defconfig`
+preset reports `arm-linux-gnueabi` with that version. If your guest
+requires hard-float Arm, select the appropriate ABI in `ct-ng menuconfig`
+and check the tuple again.
+
+Review the compiler versions and installation prefix in `ct-ng menuconfig`,
+then run `ct-ng build`. Add the installed toolchain's `bin` directory to
+`PATH` and use its actual prefix for `CROSS_COMPILE`.
+
+[m5-build]: https://github.com/gem5/gem5/blob/stable/util/m5/README.md#scons-variables
+[presets]: https://github.com/gem5/gem5/tree/v26.0.0.0/util/crosstool-ng
+[ct-ng]: https://crosstool-ng.github.io/docs/configuration/
 
 ## The m5 Utility (FS mode)
 
