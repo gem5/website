@@ -10,21 +10,21 @@ author: Andrew Bardsley
 Minor CPU Model
 
 This document contains a description of the structure and function of the
-[Minor](http://doxygen.gem5.org/release/current/namespaceMinor.html) gem5 in-order
+[Minor](https://doxygen.gem5.org/release/current/namespacegem5_1_1minor.html) gem5 in-order
 processor model.
 
 It is recommended reading for anyone who wants to understand
-[Minor](http://doxygen.gem5.org/release/current/namespaceMinor.html)'s internal
+[Minor](https://doxygen.gem5.org/release/current/namespacegem5_1_1minor.html)'s internal
 organisation, design decisions, C++ implementation and Python configuration. A
 familiarity with gem5 and some of its internal structures is assumed. This
 document is meant to be read alongside the
-[Minor](http://doxygen.gem5.org/release/current/namespaceMinor.html) source code
+[Minor](https://doxygen.gem5.org/release/current/namespacegem5_1_1minor.html) source code
 and to explain its general structure without being too slavish about naming
 every function and data type.
 
 ## What is Minor?
 
-[Minor](http://doxygen.gem5.org/release/current/namespaceMinor.html) is an in-order
+[Minor](https://doxygen.gem5.org/release/current/namespacegem5_1_1minor.html) is an in-order
 processor model with a fixed pipeline but configurable data structures and
 execute behaviour. It is intended to be used to model processors with strict
 in-order execution behaviour and allows visualisation of an instruction's
@@ -45,46 +45,46 @@ multithreading.
 Decorating data structures with large amounts of life-cycle information is
 avoided. Only instructions
 ([MinorDynInst](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html)) contain a
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html)) contain a
 significant proportion of their data content whose values are not set at
 construction.
 
 All internal structures have fixed sizes on construction. Data held in queues
 and FIFOs ([MinorBuffer](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorBuffer.html),
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorBuffer.html),
 [FUPipeline](
-http://doxygen.gem5.org/release/current/classMinor_1_1FUPipeline.html)) should have
-a [BubbleIF](http://doxygen.gem5.org/release/current/classMinor_1_1BubbleIF.html)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1FUPipeline.html)) should have
+a [BubbleIF](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1BubbleIF.html)
 interface to allow a distinct 'bubble'/no data value option for each type.
 
 Inter-stage 'struct' data is packaged in structures which are passed by value.
 Only [MinorDynInst](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html), the line
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html), the line
 data in [ForwardLineData](
-http://doxygen.gem5.org/release/current/classMinorCPU.html#a36a7ec6a8c5a6d27fd013d8b0238029d)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardLineData.html)
 and the memory-interfacing objects [Fetch1::FetchRequest](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1_1_1FetchRequest.html)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1_1_1FetchRequest.html)
 and [LSQ::LSQRequest](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ_1_1LSQRequest.html) are
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ_1_1LSQRequest.html) are
 `::new` allocated while running the model.
 
 ## Model structure
 
 Objects of class [MinorCPU](
-http://doxygen.gem5.org/release/current/classMinorCPU.html) are provided by the
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html) are provided by the
 model to gem5. [MinorCPU](
-http://doxygen.gem5.org/release/current/classMinorCPU.html) implements the
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html) implements the
 interfaces of (cpu.hh) and can provide data and instruction interfaces for
 connection to a cache system. The model is configured in a similar way to other
 gem5 models through Python. That configuration is passed on to
 [MinorCPU::pipeline](
-http://doxygen.gem5.org/release/current/classMinorCPU.html#a36a7ec6a8c5a6d27fd013d8b0238029d)
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a51e36d3f380d43fbba98936a7007f6ba)
 (of class [Pipeline](
-http://doxygen.gem5.org/release/current/classMinor_1_1Pipeline.html)) which
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html)) which
 actually implements the processor pipeline.
 
 The hierarchy of major unit ownership from [MinorCPU](
-http://doxygen.gem5.org/release/current/classMinorCPU.html) down looks like this:
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html) down looks like this:
 
 ```
 MinorCPU
@@ -114,23 +114,23 @@ for example:
 - 0/10.12/5/6.7
 ```
 
-[InstId](http://doxygen.gem5.org/release/current/classMinor_1_1InstId.html) fields
+[InstId](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1InstId.html) fields
 are:
 
 |Field|Symbol|Generated by|Checked by|Function|
 |:----|:-----|:-----------|:---------|:-------|
-|InstId::threadId|T|[Fetch1](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) | Everywhere the thread number is needed| Thread number (currently always 0).
-|InstId::streamSeqNum|S|[Execute](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html) | Fetch1, Fetch2, Execute (to discard lines/insts) | Stream sequence number as chosen by Execute. Stream sequence numbers change after changes of PC (branches, exceptions) in Execue and are used to separate pre and post brnach instrucion streams.|
-|InstId::predictionSeqNum|[Fetch2](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html)| Fetch2 (while discarding lines after prediction)| Prediction sequence numbers represent branch prediction decisions. This is used by Fetch2 to mark lines/instructions/ according to the last followed branch prediction made by Fetch2. Fetch2 can signal to Fetch1 that it should change its fetch address and mark lines with a new prediction sequence number (which it will only do if the stream sequence number Fetch1 expects matches that of the request).
-|InstId::lineSeqNum|[Fetch1](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html)| (just for debugging) | Line fetch sequence number of this cache line or the line this instruction was extracted from.|
-|InstId::fetchSeqNum|[Fetch2](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) | Fetch2 (as the inst. sequence number for branches) | Instruction fetch order assigned by Fetch2 when lines are decomposed into instructions.|
-|InstId::execSeqNum|[Decode](http://doxygen.gem5.org/release/current/classMinor_1_1Decode.html)|Execute (to check instruction identify in queues/FUs/LSQ| Instruction order after micro-op decomposition|
+|InstId::threadId|T|[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) | Everywhere the thread number is needed| Thread number (currently always 0).
+|InstId::streamSeqNum|S|[Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) | Fetch1, Fetch2, Execute (to discard lines/insts) | Stream sequence number as chosen by Execute. Stream sequence numbers change after changes of PC (branches, exceptions) in Execue and are used to separate pre and post brnach instrucion streams.|
+|InstId::predictionSeqNum|[Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html)| Fetch2 (while discarding lines after prediction)| Prediction sequence numbers represent branch prediction decisions. This is used by Fetch2 to mark lines/instructions/ according to the last followed branch prediction made by Fetch2. Fetch2 can signal to Fetch1 that it should change its fetch address and mark lines with a new prediction sequence number (which it will only do if the stream sequence number Fetch1 expects matches that of the request).
+|InstId::lineSeqNum|[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html)| (just for debugging) | Line fetch sequence number of this cache line or the line this instruction was extracted from.|
+|InstId::fetchSeqNum|[Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) | Fetch2 (as the inst. sequence number for branches) | Instruction fetch order assigned by Fetch2 when lines are decomposed into instructions.|
+|InstId::execSeqNum|[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html)|Execute (to check instruction identify in queues/FUs/LSQ| Instruction order after micro-op decomposition|
 
 The sequence number fields are all independent of each other and although, for
 instance, [InstId::execSeqNum](
-http://doxygen.gem5.org/release/current/classMinor_1_1InstId.html#a064b0e4480268559e68510311be2a9b0)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1InstId.html#ad4b80546c7b9a7ed5cc76de6f0bd30cf)
 for an instruction will always be >= [InstId::fetchSeqNum](
-http://doxygen.gem5.org/release/current/classMinor_1_1InstId.html#a06677e68051a2a52f384e55e9368e33d),
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1InstId.html#ac611e215f1622ddd7a5dbdaf942abfe9),
 the comparison is not useful.
 
 The originating stage of each sequence number field keeps a counter for that
@@ -140,33 +140,33 @@ field which can be incremented in order to generate new, unique numbers.
 ### Instructi ns: MinorDynInst (`dyn_inst.hh`)
 
 [MinorDynInst](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html) represents
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html) represents
 an instruction's progression through the pipeline. An instruction can be three
 things:
 
 |Things                |Predicate                                                                                                                         |Explanation|
 |:---------------------|:---------------------------------------------------------------------------------------------------------------------------------|:----------|
-|A bubble              |[MinorDynInst::isBubble()](http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#a24e835fa495026ca63ffec43ee9cc07e) | no instruction at all, just a space-filler|
-|A fault               |[MinorDynInst::isFault()](http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#a24029f3cd1835928d572737a548a824e)  | a fault to pass down the pipeline in an insturction's clothing|
-|A decoded instruction |[MinorDynInst::isInst()](http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#adc55cdcf9f7c6588bb27eddb4c7fe38e)   | instructions are actually passed to the gem5 decoder in Fetch2 and so are created fully decoded. MinorDynInst::staticInst is the decoded instruction form. |
+|A bubble              |[MinorDynInst::isBubble()](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#aefaa95d6826bb128f0cc8e2c4bb75e7f) | no instruction at all, just a space-filler|
+|A fault               |[MinorDynInst::isFault()](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#a15059acca230b25e9e7c69a2cfd80ebb)  | a fault to pass down the pipeline in an insturction's clothing|
+|A decoded instruction |[MinorDynInst::isInst()](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#a2e78507d7ef114d14a8361df54d13a2e)   | instructions are actually passed to the gem5 decoder in Fetch2 and so are created fully decoded. MinorDynInst::staticInst is the decoded instruction form. |
 
 Instructions are reference counted using the gem5 [RefCountingPtr](
-http://doxygen.gem5.org/release/current/classRefCountingPtr.html) 
-([base/refcnt.hh](http://doxygen.gem5.org/release/current/refcnt_8hh.html))
+https://doxygen.gem5.org/release/current/classgem5_1_1RefCountingPtr.html)
+([base/refcnt.hh](https://doxygen.gem5.org/release/current/refcnt_8hh.html))
 wrapper. They therefore usually appear as MinorDynInstPtr in code. Note that as
-[RefCountingPtr](http://doxygen.gem5.org/release/current/classRefCountingPtr.html)
+[RefCountingPtr](https://doxygen.gem5.org/release/current/classgem5_1_1RefCountingPtr.html)
 initialises as nullptr rather than an object that supports
 [BubbleIF::isBubble](
-http://doxygen.gem5.org/release/current/classMinor_1_1BubbleIF.html#a7ce121301dba2e89b94235d96bf339ae)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1BubbleIF.html#a8f4bde0ee9d7519a12e2cc3871f3a575)
 passing raw MinorDynInstPtrs to [Queues](
-http://doxygen.gem5.org/release/current/classMinor_1_1Queue.html) and other similar
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Queue.html) and other similar
 structures from stage.hh without boxing is dangerous.
 
 ### ForwardLineData (`pipe_data.hh`)
 
 ForwardLineData is used to pass cache lines from Fetch1 to Fetch2. Like
 MinorDynInsts, they can be bubbles ([ForwardLineData::isBubble()](
-http://doxygen.gem5.org/release/current/classMinor_1_1ForwardLineData.html#a46789690719acf167be0a57c9d7d4f8f)),
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardLineData.html#acb620961c0b9f6da9958e32fbb10cd57)),
 fault-carrying or can contain a line (partial line) fetched by Fetch1. The data
 carried by ForwardLineData is owned by a Packet object returned from memory and
 is explicitly memory managed and do must be deleted once processed (by Fetch2
@@ -175,9 +175,9 @@ deleting the Packet).
 ### ForwardInstData (`pipe_data.hh`)
 
 ForwardInstData can contain up to [ForwardInstData::width()](
-http://doxygen.gem5.org/release/current/classMinor_1_1ForwardInstData.html#ad5db21f655f2f1dfff69e6f6d5cc606e)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardInstData.html#afeec09ec53da5f30ee8fd5a2a862e51b)
 instructions in its [ForwardInstData::insts](
-http://doxygen.gem5.org/release/current/classMinor_1_1ForwardInstData.html#ab54a61c683376aaf5a12ea19ab758340)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardInstData.html#afc31a65156eb5b8d7a25efeff37acda7)
 vector. This structure is used to carry instructions between Fetch2, Decode and
 Execute and to store input buffer vectors in Decode and Execute.
 
@@ -185,13 +185,13 @@ Execute and to store input buffer vectors in Decode and Execute.
 
 FetchRequests represent I-cache line fetch requests. The are used in the memory
 queues of Fetch1 and are pushed into/popped from [Packet::senderState](
-http://doxygen.gem5.org/release/current/classPacket.html#ad1dd4fa4370e508806fe4a8253a0ad12)
+https://doxygen.gem5.org/release/current/classgem5_1_1Packet.html#a4c55eab071373609b2a873072745c78d)
 while traversing the memory system.
 
 FetchRequests contain a memory system Request ([mem/request.hh](
-http://doxygen.gem5.org/release/current/request_8hh.html)) for that fetch access, a
+https://doxygen.gem5.org/release/current/request_8hh.html)) for that fetch access, a
 packet (Packet, [mem/packet.hh](
-http://doxygen.gem5.org/release/current/packet_8hh.html)), if the request gets to
+https://doxygen.gem5.org/release/current/packet_8hh.html)), if the request gets to
 memory, and a fault field that can be populated with a TLB-sourced prefetch
 fault (if any).
 
@@ -225,11 +225,11 @@ the instruction associated with a memory access.
 ```
 
 The four pipeline stages are connected together by [MinorBuffer](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorBuffer.html) FIFO
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorBuffer.html) FIFO
 (stage.hh, derived ultimately from [TimeBuffer](
-http://doxygen.gem5.org/release/current/classTimeBuffer.html)) structures which
+https://doxygen.gem5.org/release/current/classgem5_1_1TimeBuffer.html)) structures which
 allow inter-stage delays to be modelled. There is a [MinorBuffers](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorBuffer.html) between
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorBuffer.html) between
 adjacent stages in the forward direction (for example: passing lines from
 Fetch1 to Fetch2) and, between Fetch2 and Fetch1, a buffer in the backwards
 direction carrying branch predictions.
@@ -239,13 +239,13 @@ accept input data from the previous stage and can hold that data if the stage
 is not ready to process it. Input buffers store data in the same form as it is
 received and so Decode and Execute's input buffers contain the output
 instruction vector ([ForwardInstData](
-http://doxygen.gem5.org/release/current/classMinor_1_1ForwardInstData.html)
-([pipe_data.hh](http://doxygen.gem5.org/release/current/pipe__data_8hh.html))) from
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardInstData.html)
+([pipe_data.hh](https://doxygen.gem5.org/release/current/pipe__data_8hh.html))) from
 their previous stages with the instructions and bubbles in the same positions
 as a single buffer entry.
 
 Stage input buffers provide a [Reservable](
-http://doxygen.gem5.org/release/current/classMinor_1_1Reservable.html) (stage.hh)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Reservable.html) (stage.hh)
 interface to their previous stages, to allow slots to be reserved in their
 input buffers, and communicate their input buffer occupancy backwards to allow
 the previous stage to plan whether it should make an output in a given cycle.
@@ -255,32 +255,32 @@ the previous stage to plan whether it should make an output in a given cycle.
 Minor is essentially a cycle-callable model with some ability to skip cycles
 based on pipeline activity. External events are mostly received by callbacks
 (e.g. [Fetch1::IcachePort::recvTimingResp](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1_1_1IcachePort.html#aec62b3d89dfe61e8528cdcdf3729eeab))
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1_1_1IcachePort.html#a540eece1a458dc09900504b0d27f8570))
 and cause the pipeline to be woken up to service advancing request queues.
 
-[Ticked](http://doxygen.gem5.org/release/current/classgem5_1_1Ticked.html) (sim/ticked.hh)
+[Ticked](https://doxygen.gem5.org/release/current/classgem5_1_1Ticked.html) (sim/ticked.hh)
 is a base class bringing together an evaluate member function and a provided
-[SimObject](http://doxygen.gem5.org/release/current/classgem5_1_1SimObject.html). It
+[SimObject](https://doxygen.gem5.org/release/current/classgem5_1_1SimObject.html). It
 provides a [Ticked::start](
-http://doxygen.gem5.org/release/current/classTicked.html#a798d1e248c27161de6eb2bc6fef5e425)/stop
+https://doxygen.gem5.org/release/current/classgem5_1_1Ticked.html#a8e5c4209560190beb65349da3b13df00)/stop
 interface to start and pause clock events from being periodically issued.
-[Pipeline](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html) is
+[Pipeline](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html) is
 a derived class of Ticked.
 
 During evaluate calls, stages can signal that they still have work to do in the
 next cycle by calling either [MinorCPU::activityRecorder](
-http://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#ae3b03c96ee234e2c5c6c68f4567245a7)->activity()
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a608bb547bf15a75b93b9553658f3cca2)->activity()
 (for non-callable related activity) or MinorCPU::wakeupOnEvent(<stageId>) (for
 stage callback-related 'wakeup' activity).
 
 [Pipeline::evaluate](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html#af07fdce00c8937e9de5b6450a1cd62bf)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html#a75a5ad4a9a63b7b236c9fc39462b78fe)
 contains calls to evaluate for each unit and a test for pipeline idling which
 can turns off the clock tick if no unit has signalled that it may become active
 next cycle.
 
 Within Pipeline ([pipeline.hh](
-http://doxygen.gem5.org/release/current/pipeline_8hh.html)), the stages are
+https://doxygen.gem5.org/release/current/pipeline_8hh.html)), the stages are
 evaluated in reverse order (and so will ::evaluate in reverse order) and their
 backwards data can be read immediately after being written in each cycle
 allowing output decisions to be 'perfect' (allowing synchronous stalling of the
@@ -289,9 +289,9 @@ transported in 0 cycles making fetch1ToFetch2BackwardDelay the only
 configurable delay which can be set as low as 0 cycles.
 
 The [MinorCPU::activateContext](
-http://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a854596342bfb9dd889437e494c4ddb27)
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a901ba929c318f8e7cc9adf2d290f783c)
 and [MinorCPU::suspendContext](
-http://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#ae6aa9b1bb798d8938f0b35e11d9e68b8)
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#af2cffa231b5b10c0bd1e4dff97c1fc68)
 interface can be called to start and pause threads (threads in the MT sense)
 and to start and pause the pipeline. Executing instructions can call this
 interface (indirectly through the ThreadContext) to idle the CPU/their threads.
@@ -328,43 +328,43 @@ and Fetch2 must be unconditionally receptive to that data.
 
 ### Fetch1 stage
 
-[Fetch1](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) is
+[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) is
 responsible for fetching cache lines or partial cache lines from the I-cache
 and passing them on to [Fetch2](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) to be decomposed
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) to be decomposed
 into instructions. It can receive 'change of stream' indications from both
-[Execute](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html) and
-[Fetch2](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) to
+[Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) and
+[Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) to
 signal that it should change its internal fetch address and tag newly fetched
 lines with new stream or prediction sequence numbers. When both Execute and
-[Fetch2](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) signal
+[Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) signal
 changes of stream at the same time, [Fetch1](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) takes
-[Execute](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html)'s
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) takes
+[Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html)'s
 change.
 
 Every line issued by [Fetch1](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) will bear a
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) will bear a
 unique line sequence number which can be used for debugging stream changes.
 
 When fetching from the I-cache, [Fetch1](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html)  will ask for
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html)  will ask for
 data from the current fetch address (Fetch1::pc) up to the end of the 'data
 snap' size set in the parameter fetch1LineSnapWidth. Subsequent autonomous line
 fetches will fetch whole lines at a snap boundary and of size fetch1LineWidth.
 
-[Fetch1](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) will
+[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) will
 only initiate a memory fetch if it can reserve space in [Fetch2](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) input buffer.
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) input buffer.
 That input buffer serves an the fetch queue/LFL for the system.
 
-[Fetch1](http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html)
+[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html)
 contains two queues: requests and transfers to handle the stages of translating
 the address of a line fetch (via the TLB) and accommodating the
 request/response of fetches to/from memory.
 
 Fetch requests from [Fetch1](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) are pushed into
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) are pushed into
 the requests queue as newly allocated FetchRequest objects once they have been
 sent to the ITLB with a call to itb->translateTiming.
 
@@ -374,11 +374,11 @@ to get a TLB response for request which is not at the head of the requests
 queue. In that case, the TLB response is marked up as a state change to
 Translated in the request object, and advancing the request to transfers (and
 the memory system) is left to calls to [Fetch1::stepQueues](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html#ac143710b93ec9f55bfc3e2882ef2fe4c)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html#ac4b6ad43e4c5ccb064d704c3116ebc91)
 which is called in the cycle following any event is received.
 
 [Fetch1::tryToSendToTransfers](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html#a9ace21e8131caf360190ea876cfa2934)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html#a3931551c8166c01ef571d675a1b3a8fd)
 ---
 layout: documentation
 title: Execution Basics
@@ -393,14 +393,14 @@ queues until they are recovered at the head of transfers.
 
 Responses from memory change the request object state to Complete and
 [Fetch1::evaluate](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html#a68a0a88ce6ee3dd170c977318cfb4ca9)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html#a99d6b80fb6da3eb02152f5c4ecf823b8)
 can pick up response data, package it in the [ForwardLineData](
-http://doxygen.gem5.org/release/current/classMinor_1_1ForwardLineData.html) object,
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ForwardLineData.html) object,
 and forward it to [Fetch2](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html)'s input buffer.
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html)'s input buffer.
 
 As space is always reserved in [Fetch2::inputBuffer](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html#afdaa27275e2f605d9aaa637e8c39f96d),
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html#a4ccee598ba18386fa58b556f02c842ac),
 setting the input buffer's size to 1 results in non-prefetching behaviour.
 
 When a change of stream occurs, translated requests queue members and completed
@@ -412,7 +412,7 @@ transfers.
 Fetch2 receives a line from Fetch1 into its input buffer. The data in the head
 line in that buffer is iterated over and separated into individual instructions
 which are packed into a vector of instructions which can be passed to
-[Decode](http://doxygen.gem5.org/release/current/classMinor_1_1Decode.html).
+[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html).
 Packing instructions can be aborted early if a fault is found in either the
 input line as a whole or a decomposed instruction.
 
@@ -422,10 +422,10 @@ Fetch2 contains the branch prediction mechanism. This is a wrapper around the br
 
 Branches are predicted for any control instructions found. If prediction is
 attempted for an instruction, the [MinorDynInst::triedToPredict](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#a905b0516019ae7f47b5795ceda33f5cd)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#aef38f5dbce85c048e30855addf3335be)
 flag is set on that instruction.
 
-When a branch is predicted to take, the [MinorDynInst::predictedTaken](http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#aa57659ef9d30162ddcf10fcb0f3963ac) flag is set and [MinorDynInst::predictedTarget](http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#a5eaf9547bcaefa2c0fd37f32c828691b) is set to the predicted target PC value. The predicted branch instruction is then packed into Fetch2's output vector, the prediction sequence number is incremented, and the branch is communicated to Fetch1.
+When a branch is predicted to take, the [MinorDynInst::predictedTaken](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#abd01d3bd6de7e787a2b4daf2e6120384) flag is set and [MinorDynInst::predictedTarget](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#a89319c13a41f7298d05e8baf1f09c466) is set to the predicted target PC value. The predicted branch instruction is then packed into Fetch2's output vector, the prediction sequence number is incremented, and the branch is communicated to Fetch1.
 
 After signalling a prediction, Fetch2 will discard its input buffer contents
 and will reject any new lines which have the same stream sequence number as
@@ -441,7 +441,7 @@ allow line-wrapping instructions to be tracked through decode.
 
 Branches (and instructions predicted to branch) which are processed by Execute
 will generate BranchData ([pipe_data.hh](
-http://doxygen.gem5.org/release/current/pipe__data_8hh.html)) data explaining the
+https://doxygen.gem5.org/release/current/pipe__data_8hh.html)) data explaining the
 outcome of the branch which is sent forwards to Fetch1 and Fetch2. Fetch1 uses
 this data to change stream (and update its stream sequence number and address
 for new lines). Fetch2 uses it to update the branch predictor. Minor does not
@@ -449,7 +449,7 @@ communicate branch data to the branch predictor for instructions which are
 discarded on the way to commit.
 
 BranchData::BranchReason ([pipe_data.hh](
-http://doxygen.gem5.org/release/current/pipe__data_8hh.html)) encodes the possible
+https://doxygen.gem5.org/release/current/pipe__data_8hh.html)) encodes the possible
 branch scenarios:
 
 
@@ -474,15 +474,15 @@ permalink: /documentation/general_docs/cpu_models/execution_basics
 
 ### Decode Stage
 
-[Decode](http://doxygen.gem5.org/release/current/classMinor_1_1Decode.html) takes a
+[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) takes a
 vector of instructions from [Fetch2](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html) (via its input
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) (via its input
 buffer) and decomposes those instructions into micro-ops (if necessary) and
 packs them into its output instruction vector.
 
 The parameter executeInputWidth sets the number of instructions which can be
 packed into the output per cycle. If the parameter decodeCycleInput is true,
-[Decode](http://doxygen.gem5.org/release/current/classMinor_1_1Decode.html) can try
+[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) can try
 to take instructions from more than one entry in its input buffer per cycle.
 
 ### Execute Stage
@@ -508,7 +508,7 @@ from instruction issue to (possible) commit and an optional timing annotation
 capable of more complicated timing.
 
 Each active cycle, [Execute::evaluate](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#a2d6ca9a694bf99ef82da7759cba8c3da)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a15f79fce45e4fa236e179ce147fa4923)
 performs this action:
 
 ```
@@ -536,10 +536,10 @@ performs this action:
 
 
 Functional units are implemented as SelfStallingPipelines (stage.hh). These are
-[TimeBuffer](http://doxygen.gem5.org/release/current/classTimeBuffer.html) FIFOs
+[TimeBuffer](https://doxygen.gem5.org/release/current/classgem5_1_1TimeBuffer.html) FIFOs
 with two distinct 'push' and 'pop' wires. They respond to
 [SelfStallingPipeline::advance](
-http://doxygen.gem5.org/release/current/classMinor_1_1SelfStallingPipeline.html#ad933640bc6aab559c009302e478c3768)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1SelfStallingPipeline.html#a52dd1f1e69544c2fc41c77961d8d435e)
 in the same way as TimeBuffers unless there is data at the far, 'pop', end of
 the FIFO. A 'stalled' flag is provided for signalling stalling and to allow a
 stall to be cleared. The intention is to provide a pipeline for each functional
@@ -571,11 +571,11 @@ better (and more specific policies) will need to be possible.
 
 Memory operation instructions traverse their functional units to perform their
 EA calculations. On 'commit', the [ExecContext](
-http://doxygen.gem5.org/release/current/classMinor_1_1ExecContext.html)::initiateAcc
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1ExecContext.html)::initiateAcc
 execution phase is performed and any memory access is issued (via.
 ExecContext::{read,write}Mem calling [LSQ::pushRequest](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ.html#a18594a4baa4eef7bfc3be45c03f4d544))
-to the [LSQ](http://doxygen.gem5.org/release/current/classMinor_1_1LSQ.html).
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html#a7c6d387878df107f65ff6622da08919b))
+to the [LSQ](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html).
 
 Note that faults are issued as if they are instructions and can (currently) be
 issued to any functional unit.
@@ -601,13 +601,13 @@ If the parameter executeAllowEarlyMemoryIssue is set, memory operations can be
 sent from their FU to the LSQ before reaching the head of
 Execute::inFlightInsts but after their dependencies are met.
 [MinorDynInst::instToWaitFor](
-http://doxygen.gem5.org/release/current/classMinor_1_1MinorDynInst.html#ac72a9dcff570bbaf24da9ee74392e6d0)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorDynInst.html#a2cfb619516f1ec8f3ab358b579aedf7d)
 is marked up with the latest dependent instruction execSeqNum required to be
 committed for a memory operation to progress to the LSQ.
 
 Once a memory response is available (by testing the head of
 Execute::inFlightInsts against [LSQ::findResponse](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ.html#a458abe5d220a0f66600bf339bceb2100)),
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html#ae67bce27f6144382b832ebac738329b2)),
 commit will process that response (ExecContext::completeAcc) and pop the
 instruction from Execute::inFlightInsts.
 
@@ -624,7 +624,7 @@ remaining in any pipeline.
 #### Scoreboard
 
 The scoreboard ([Scoreboard](
-http://doxygen.gem5.org/release/current/classMinor_1_1Scoreboard.html)) is used to
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Scoreboard.html)) is used to
 control instruction issue. It contains a count of the number of in flight
 instructions which will write each general purpose CPU integer or float
 register. Instructions will only be issued where the scoreboard contains a
@@ -641,17 +641,17 @@ On commit, (for memory operations, memory response commit) the scoreboard counte
 #### Execute::inFlightInsts
 
 The Execute::inFlightInsts queue will always contain all instructions in flight
-in [Execute](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html) in
+in [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) in
 the correct issue order. [Execute::issue](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#af0b90170a273f1a0d41f4164ba3fe456)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a32cd78834345069db08ec5af1ab7ceed)
 is the only process which will push an instruction into the queue.
 [Execute::commit](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#ac2da0ae4202602ce4ad976f33a004237)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a4893a0878bc1fa576522210082386c4d)
 is the only process that can pop an instruction.
 
 #### LSQ
 
-The [LSQ](http://doxygen.gem5.org/release/current/classMinor_1_1LSQ.html) can
+The [LSQ](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html) can
 support multiple outstanding transactions to memory in a number of conservative
 cases.
 
@@ -666,7 +666,7 @@ and on to the transfers queue. Cacheable stores will be passed to transfers
 unprocessed and progress that queue maintaining order with other transactions.
 
 The conditions in [LSQ::tryToSendToTransfers](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ.html#a7d7b8ddc7c69fd9eb3b8594fe261d8e8)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html#a055529468d94b9951d6ec072d57cef16)
 dictate when requests can be sent to memory.
 
 All uncacheable transactions, split transactions and locked transactions are
@@ -677,7 +677,7 @@ issue to the transfers queue until that queue's stores have drained into the
 store buffer.
 
 At the end of transfers, requests which are [LSQ::LSQRequest::Complete](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ_1_1LSQRequest.html#a429d50f5dd6be4217d5dba93f8c289d3a81b9dbf6670e396d0266949d59b57428)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ_1_1LSQRequest.html#adb3853eb5f616b48c53c2be64b636a67a7c83c5e1e7c5fb4b50bfa5acf4c8c21f)
 (are faulting, are cacheable stores, or have been sent to memory and received a
 response) can be picked off by Execute and either committed
 (ExecContext::completeAcc) and, for stores, be sent to the store buffer.
@@ -691,7 +691,7 @@ head of Execute::inFlightInsts, they will be discarded by any barrier stream
 change.
 
 After commit, [LSQ::BarrierDataRequest](
-http://doxygen.gem5.org/release/current/classMinor_1_1LSQ_1_1BarrierDataRequest.html)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ_1_1BarrierDataRequest.html)
 requests are inserted into the store buffer to track each barrier until all
 preceding memory transactions have drained from the store buffer. No further
 memory transactions will be issued from the ends of FUs until after the barrier
@@ -700,27 +700,27 @@ has drained.
 #### Draining
 
 Draining is mostly handled by the [Execute](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html) stage. When
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) stage. When
 initiated by calling [MinorCPU::drain](
-http://doxygen.gem5.org/release/current/classMinorCPU.html#a3191c9247cd80dfc603bfcd154cf09a0),
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a297d9ba32bc63f2b8e1867c0b2c4cd72),
 [Pipeline::evaluate](
-http://doxygen.gem5.org/release/current/classMinor_1_1Pipeline.html#af07fdce00c8937e9de5b6450a1cd62bf)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Pipeline.html#a75a5ad4a9a63b7b236c9fc39462b78fe)
 checks the draining status of each unit each cycle and keeps the pipeline
 active until draining is complete. It is Pipeline that signals the completion
 of draining. Execute is triggered by [MinorCPU::drain](
-http://doxygen.gem5.org/release/current/classMinorCPU.html#a3191c9247cd80dfc603bfcd154cf09a0)
+https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html#a297d9ba32bc63f2b8e1867c0b2c4cd72)
 and starts stepping through its [Execute::DrainState](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97)
 state machine, starting from state Execute::NotDraining, in this order:
 
 |State|Meaning|
-|[Execute::NotDraining](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40aeecf47987ef0d4aa0a6a59403d085ec9)|Not trying to drain, normal execution|
-|[Execute::DrainCurrentInst](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40aec53785380b6256e2baa889739311570)|Draining micro-ops to complete inst.|
-|[Execute::DrainHaltFetch](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40a516d421a79c458d376bedeb067fc207f)|Halt fetching instructions|
-|[Execute::DrainAllInsts](http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40ade3ca2567fed8d893896d71bb95f13ca)|Discarding all instructions presented|
+|[Execute::NotDraining](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97a76cc55f67cc8815ccf4925f6eeb86703)|Not trying to drain, normal execution|
+|[Execute::DrainCurrentInst](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97a3bc89b572d38bb423bbc8402e9169e65)|Draining micro-ops to complete inst.|
+|[Execute::DrainHaltFetch](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97af7318c42b0d940f85b0c84e3c3a20373)|Halt fetching instructions|
+|[Execute::DrainAllInsts](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97a480120e55c4916174b2c545c8d5f51a6)|Discarding all instructions presented|
 
 When complete, a drained Execute unit will be in the [Execute::DrainAllInsts](
-http://doxygen.gem5.org/release/current/classMinor_1_1Execute.html#aeb21dbbbbde40d8cdc68e9b17ddd3d40ade3ca2567fed8d893896d71bb95f13ca)
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html#a840a3a147c334d85be0a02ca29baad97a480120e55c4916174b2c545c8d5f51a6)
 state where it will continue to discard instructions but has no knowledge of
 the drained state of the rest of the model.
 
@@ -733,21 +733,21 @@ The available flags are:
 
 |Debug flag      | Unit which will generate debugging output |
 |:---------------|:------------------------------------------|
-|Activity        | [Debug](http://doxygen.gem5.org/release/current/namespaceDebug.html) ActivityMonitor actions |
-|Branch          | [Fetch2](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) and [Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) branch prediction decisions |
-|[MinorCPU](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1MinorCPU.html)      | CPU global actions such as wakeup/thread suspension |
-|[Decode](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) | [Decode](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) |
-|MinorExec       | [Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) behaviour |
-|Fetch           |[Fetch1](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) and [Fetch2](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) |
-|MinorInterrupt  | [Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) interrupt handling  |
-|MinorMem        | [Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) memory interactions |
-|MinorScoreboard | [Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) scoreboard activity |
+|Activity        | [Debug](https://doxygen.gem5.org/release/current/namespacegem5_1_1debug.html) ActivityMonitor actions |
+|Branch          | [Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) and [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) branch prediction decisions |
+|[MinorCPU](https://doxygen.gem5.org/release/current/classgem5_1_1MinorCPU.html)      | CPU global actions such as wakeup/thread suspension |
+|[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) | [Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html) |
+|MinorExec       | [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) behaviour |
+|Fetch           |[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) and [Fetch2](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) |
+|MinorInterrupt  | [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) interrupt handling  |
+|MinorMem        | [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) memory interactions |
+|MinorScoreboard | [Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) scoreboard activity |
 |MinorTrace      | Generate MinorTrace cyclic state trace output (see below) |
 |MinorTiming     | MinorTiming instruction timing modification operations    |
 
-The group flag [Minor](http://doxygen.gem5.org/release/current/namespaceminor.html)
+The group flag [Minor](https://doxygen.gem5.org/release/current/namespaceminor.html)
 enables all the flags beginning with [Minor](
-http://doxygen.gem5.org/release/current/namespaceMinor.html).
+https://doxygen.gem5.org/release/current/namespacegem5_1_1minor.html).
 
 ## MinorTrace and minorview.py
 
@@ -772,7 +772,7 @@ printed for every named element in the model.
 
 #### MinorInst - summaries of instructions issued by Decode
 
-[Decode](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html)
+[Decode](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Decode.html)
 
 For example:
 
@@ -785,7 +785,7 @@ MinorInst lines are currently only generated for instructions which are committe
 
 #### MinorLine - summaries of line fetches issued by Fetch1
 
-[Fetch1](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html)
+[Fetch1](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html)
 
 For example:
 
@@ -838,14 +838,14 @@ In the visualiser, The buttons Start, End, Back, Forward, Play and Stop can be
 used to control the displayed simulation time.
 
 The diagonally striped coloured blocks are showing the [InstId](
-http://doxygen.gem5.org/release/current/classMinor_1_1InstId.html) of the
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1InstId.html) of the
 instruction or line they represent. Note that lines in [Fetch1](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch1.html) and f1ToF2.F
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) and f1ToF2.F
 only show the id fields of a line and that instructions in [Fetch2](
-http://doxygen.gem5.org/release/current/classMinor_1_1Fetch2.html), f2ToD, and
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html), f2ToD, and
 decode.inputBuffer do not yet have execute sequence numbers. The T/S.P/L/F.E
 buttons can be used to toggle parts of [InstId](
-http://doxygen.gem5.org/release/current/classMinor_1_1InstId.html) on and off to
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1InstId.html) on and off to
 make it easier to understand the display. Useful combinations are:
 
 |Combination|Reason                                                                                                                      |
@@ -899,8 +899,8 @@ current tick (to the left), the data in transit, and the data available at
 their outputs (to the right).
 
 The backwards FIFO between [Fetch2](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) and [Fetch1](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) shows branch
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) and [Fetch1](
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) shows branch
 prediction data.
 
 In general, all displayed data is correct at the end of a cycle's activity at
@@ -915,28 +915,28 @@ buffer with all reserved or occupied slots will, therefore, block the previous
 stage from generating output.
 
 Fetch queues and [LSQ](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html) show the
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1LSQ.html) show the
 lines/instructions in the queues of each interface and show the number of
 lines/instructions in TLB and memory in the two striped colours of the top of
 their frames.
 
 Inside [Execute](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html), the horizontal
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html), the horizontal
 bars represent the individual FU pipelines. The vertical bar to the left is the
 input buffer and the bar to the right, the instructions committed this cycle.
 The background of [Execute](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) shows
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) shows
 instructions which are being committed this cycle in their original FU pipeline
 positions.
 
 The strip at the top of the [Execute](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) block shows the
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) block shows the
 current streamSeqNum that [Execute](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) is committing.
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) is committing.
 A similar stripe at the top of [Fetch1](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) shows that
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch1.html) shows that
 stage's expected streamSeqNum and the stripe at the top of [Fetch2](
-http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) shows its
+https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Fetch2.html) shows its
 issuing predictionSeqNum.
 
 The scoreboard shows the number of instructions in flight which will commit a
@@ -944,7 +944,7 @@ result to the register in the position shown. The scoreboard contains slots for
 each integer and floating point register.
 
 The Execute::inFlightInsts queue shows all the instructions in flight in
-[Execute](http://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) with
+[Execute](https://doxygen.gem5.org/release/current/classgem5_1_1minor_1_1Execute.html) with
 the oldest instruction (the next instruction to be committed) to the right.
 
 `Stage activity` shows the signalled activity (as E/1) for each stage (with CPU
